@@ -35,14 +35,15 @@ class StudentDao:
         # 保存结果
         self.__save_students(students)
 
-    def find_by_name(self, name: str):
+    def find_by_name(self, name: str) -> Student | None:
         students = self.list_student()
         for stu in students:
             if stu.name == name:
                 return stu
+        return None
 
     @staticmethod
-    def list_student():
+    def list_student() -> list[Student]:
         f = open(DATA_PATH, "r")
         data = json.load(f)
         f.close()

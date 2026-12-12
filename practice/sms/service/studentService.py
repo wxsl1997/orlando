@@ -29,8 +29,8 @@ class StudentService:
             self.studentDao.modify_student(stu)
             print("操作成功")
 
-    def find_by_name(self, name: str):
+    def find_by_name(self, name: str) -> Student | None:
         return self.studentDao.find_by_name(name)
 
-    def list_student(self):
+    def list_student(self) -> list[Student]:
         return self.studentDao.list_student()
