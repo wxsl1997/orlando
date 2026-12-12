@@ -10,8 +10,8 @@ class CustomException(Exception):
 def raise_exception():
     try:
         raise CustomException("test")
-    except CustomException as result:
-        assert result.message == "test"
+    except CustomException as exception:
+        assert exception.message == "test"
     finally:
         print("execute finally method")
 
